@@ -1,0 +1,20 @@
+﻿
+> frontend@0.0.0 lint
+> eslint .
+
+
+C:\Users\krish\OneDrive\Desktop\AIGhtn\frontend\src\hooks\useVoiceInput.js
+  35:53  error  '_' is defined but never used  no-unused-vars
+  35:56  error  Empty block statement          no-empty
+
+C:\Users\krish\OneDrive\Desktop\AIGhtn\frontend\src\pages\QuestionsPage.jsx
+  1:10  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\krish\OneDrive\Desktop\AIGhtn\frontend\src\pages\SummaryPage.jsx
+   37:9   error    'vitals' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                            no-unused-vars
+   48:10  error    'error' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                             no-unused-vars
+   55:6   warning  React Hook useEffect has missing dependencies: 'answers.bodyRegions.length', 'runTriage', and 'triageResult'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  143:14  error    'err' is defined but never used                                                                                                                                   no-unused-vars
+
+Ô£û 7 problems (6 errors, 1 warning)
+

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Primary ── */
+  --color-primary: #5c9ce6; /* Gentle blue */
+  --color-primary-container: #cae0ff;
+  --color-primary-fixed: #e3f0ff;
+  --color-primary-fixed-dim: #b0d0ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #00326b;
+  --color-on-primary-fixed: #001d43;
+  --color-on-primary-fixed-variant: #00458f;
+
+  /* ── Secondary ── */
+  --color-secondary: #74a4cf;
+  --color-secondary-container: #d2e4f6;
+  --color-secondary-fixed: #e4f0fc;
+  --color-secondary-fixed-dim: #c0d9f0;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #103452;
+  --color-on-secondary-fixed: #061e31;
+  --color-on-secondary-fixed-variant: #264b6e;
+
+  /* ── Tertiary ── */
+  --color-tertiary: #83a0ca;
+  --color-tertiary-container: #dae5f5;
+  --color-tertiary-fixed: #e8eff7;
+  --color-tertiary-fixed-dim: #cbdcf1;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #1b3052;
+  --color-on-tertiary-fixed: #0e1a31;
+  --color-on-tertiary-fixed-variant: #344c74;
+
+  /* ── Error ── */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  /* ── Surface ── */
+  --color-surface: #ffffff;
+  --color-surface-dim: #eff1f5;
+  --color-surface-bright: #fbfcff;
+  --color-surface-variant: #e0e5ea;
+  --color-surface-tint: #5c9ce6;
+  --color-surface-container: #f5f7fc;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container-high: #edf0f5;
+  --color-surface-container-highest: #e0e5ea;
+  --color-surface-container-lowest: #ffffff;
+
+  /* ── On-Surface ── */
+  --color-on-surface: #191c20;
+  --color-on-surface-variant: #42474e;
+  --color-background: #ffffff;
+  --color-on-background: #191c20;
+
+  /* ── Outline ── */
+  --color-outline: #72777f;
+  --color-outline-variant: #c2c7ce;
+
+  /* ── Inverse ── */
+  --color-inverse-surface: #2e3034;
+  --color-inverse-on-surface: #f0f1f5;
+  --color-inverse-primary: #b0d0ff;
+
+  /* ── Typography ── */
+  --font-headline: 'Lexend', sans-serif;
+  --font-body: 'Public Sans', sans-serif;
+  --font-label: 'Public Sans', sans-serif;
+}
+
+/* ── Base resets ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Utility classes ── */
+.soul-gradient {
+  background: linear-gradient(135deg, #74a4cf 0%, #5c9ce6 100%);
+}
+
+.glass-panel {
+  background: rgba(247, 249, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.headline-lg { font-size: 2rem; line-height: 2.5rem; font-weight: 800; }
+.headline-md { font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; }
+.headline-sm { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+.title-md { font-size: 1.125rem; line-height: 1.5rem; font-weight: 500; }
+.title-sm { font-size: 1rem; line-height: 1.375rem; font-weight: 500; }
+.body-md { font-size: 1rem; line-height: 1.5rem; }
+.body-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.label-md { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.label-sm { font-size: 0.6875rem; line-height: 0.875rem; font-weight: 600; }
+
+/* ── Material Symbols ── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* ── Scrollbar hide ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Page enter animation ── */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Pulse ring for body map ── */
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulseRing 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ── Voice recording animation ── */
+@keyframes voicePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(92, 156, 230, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(92, 156, 230, 0); }
+}
+.voice-active {
+  animation: voicePulse 1.2s ease-in-out infinite;
+}
+
+/* ── Ambient glow ── */
+.ambient-glow {
+  position: fixed;
+  z-index: -10;
+  pointer-events: none;
+  inset: 0;
+  overflow: hidden;
+}
+.ambient-glow::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(144, 239, 239, 0.15);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+.ambient-glow::after {
+  content: '';
+  position: absolute;
+  bottom: 10%;
+  left: -10%;
+  width: 250px;
+  height: 250px;
+  background: rgba(92, 156, 230, 0.15);
+  border-radius: 50%;
+  filter: blur(60px);
+}
